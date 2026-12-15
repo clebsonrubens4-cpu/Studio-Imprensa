@@ -21,6 +21,7 @@ def obter_diretorio_base() -> str:
 BASE_DIR = obter_diretorio_base()
 MOLDURAS_DIR = os.path.join(BASE_DIR, "molduras")
 CONFIG_PATH = os.path.join(BASE_DIR, "config.json")
+MASCOTES_PATH = os.path.join(BASE_DIR, "Mascotes Calebe Universal Sorridentes.png")
 
 PROJETOS = [
     "ARTES",
@@ -227,7 +228,13 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.markdown("### Studio Imprensa - GRUPO CALEBE UNIVERSAL")
+col_titulo, col_logo = st.columns([4.5, 1], vertical_alignment="center")
+with col_titulo:
+    st.markdown("### Studio Imprensa - GRUPO CALEBE UNIVERSAL")
+with col_logo:
+    if os.path.exists(MASCOTES_PATH):
+        st.image(MASCOTES_PATH, use_container_width=True)
+
 st.caption("")
 
 aba1, aba2, aba3, aba4 = st.tabs(
