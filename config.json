@@ -1,0 +1,89 @@
+{
+    "formato_instagram": "1136x1408",
+    "qualidade_jpg": 95,
+    "gerar_zip_montadas": false,
+    "abrir_pasta_ao_concluir": false,
+    "melhoria_automatica": true,
+    "projetos_config": {
+        "ARTES": {
+            "arquivo_moldura": "ARTES.png",
+            "formato": "1136x1408"
+        },
+        "AJUDAR FAZ BEM": {
+            "arquivo_moldura": "AJUDAR_FAZ_BEM.png",
+            "formato": "1136x1408"
+        },
+        "BEM ESTAR": {
+            "arquivo_moldura": "BEM_ESTAR.png",
+            "formato": "1136x1408"
+        },
+        "CALEBE EM AÇÃO": {
+            "arquivo_moldura": "CALEBE_EM_AÇÃO.png",
+            "formato": "1136x1408"
+        },
+        "CALEBE EM MOVIMENTO": {
+            "arquivo_moldura": "CALEBE_EM_MOVIMENTO.png",
+            "formato": "1136x1408"
+        },
+        "CALEBE NO EXTERIOR": {
+            "arquivo_moldura": "CALEBE_NO_EXTERIOR.png",
+            "formato": "1136x1408"
+        },
+        "CARAVANA FAMILIA CALEBE": {
+            "arquivo_moldura": "CARAVANA_FAMILIA_CALEBE.png",
+            "formato": "1136x1408"
+        },
+        "CULTURA": {
+            "arquivo_moldura": "CULTURA.png",
+            "formato": "1136x1408"
+        },
+        "DISCIPULADO": {
+            "arquivo_moldura": "DISCIPULADO.png",
+            "formato": "1136x1408"
+        },
+        "EDUCAR": {
+            "arquivo_moldura": "EDUCAR.png",
+            "formato": "1136x1408"
+        },
+        "IMPRENSA": {
+            "arquivo_moldura": "IMPRENSA.png",
+            "formato": "1136x1408"
+        },
+        "INCLUSIVO": {
+            "arquivo_moldura": "INCLUSIVO.png",
+            "formato": "1136x1408"
+        },
+        "INTERCESSOR": {
+            "arquivo_moldura": "INTERCESSOR.png",
+            "formato": "1136x1408"
+        },
+        "LER E ESCREVER": {
+            "arquivo_moldura": "LER_E_ESCREVER.png",
+            "formato": "1136x1408"
+        },
+        "PONTO DE ORAÇÃO": {
+            "arquivo_moldura": "PONTO_DE_ORAÇÃO.png",
+            "formato": "1136x1408"
+        },
+        "RODA DE CONVERSA": {
+            "arquivo_moldura": "RODA_DE_CONVERSA.png",
+            "formato": "1136x1408"
+        },
+        "SECRETÁRIAS": {
+            "arquivo_moldura": "SECRETÁRIAS.png",
+            "formato": "1136x1408"
+        },
+        "VEM PARA O CALEBE DIGITAL": {
+            "arquivo_moldura": "VEM_PARA_O_CALEBE_DIGITAL.png",
+            "formato": "1136x1408"
+        },
+        "VEM PARA O CALEBE": {
+            "arquivo_moldura": "VEM_PARA_O_CALEBE.png",
+            "formato": "1136x1408"
+        },
+        "MOLDURA CANAL WHATSAPP": {
+            "arquivo_moldura": "MOLDURA_CANAL_WHATSAPP.png",
+            "formato": "1136x1408"
+        }
+    }
+}
