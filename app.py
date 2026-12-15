@@ -228,7 +228,7 @@ st.markdown(
 )
 
 st.markdown("### Studio Imprensa - GRUPO CALEBE UNIVERSAL")
-st.caption("Versão Web (Celular e Desktop) • Pasta [PROJETO - IGREJA] • Limpas e Molduras")
+st.caption("")
 
 aba1, aba2, aba3, aba4 = st.tabs(
     [
