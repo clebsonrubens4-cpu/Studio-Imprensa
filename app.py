@@ -239,10 +239,10 @@ st.caption("")
 
 aba1, aba2, aba3, aba4 = st.tabs(
     [
-        "Montar Álbum 📸🖼️",
-        "Evento Especial 🎉✨",
-        "Banco de Molduras 🗂️💾",
-        "Configurações 🛠️⚙️",
+        "Montar Álbum 📸",
+        "Evento Especial 🎉",
+        "Banco de Molduras 💾",
+        "Configurações ⚙️",
     ]
 )
 
