@@ -4,7 +4,7 @@ import os
 import shutil
 import tempfile
 import zipfile
-from PIL import Image
+from PIL import Image, ImageOps
 import streamlit as st
 from gerenciador_arquivos import (
     processar_album_calebe,
@@ -94,12 +94,31 @@ def salvar_arquivos_upload(arquivos_upload, pasta_destino: str) -> list[str]:
     os.makedirs(pasta_destino, exist_ok=True)
     caminhos = []
     for idx, arq in enumerate(arquivos_upload, start=1):
-        nome_limpo = sanitizar_nome_pasta(os.path.basename(arq.name)) or f"foto_{idx:02d}.jpg"
-        if not os.path.splitext(nome_limpo)[1]:
-            nome_limpo += ".jpg"
+        nome_base = os.path.basename(arq.name or f"foto_{idx:02d}.jpg")
+        base_sem_ext, ext = os.path.splitext(nome_base)
+        ext_lower = ext.lower()
+
+        if ext_lower in {".jpeg", ".jpe"}:
+            ext_lower = ".jpg"
+        elif not ext_lower:
+            ext_lower = ".jpg"
+
+        nome_limpo = sanitizar_nome_pasta(f"{base_sem_ext}{ext_lower}") or f"foto_{idx:02d}.jpg"
         caminho = os.path.join(pasta_destino, nome_limpo)
-        with open(caminho, "wb") as f:
-            f.write(arq.getvalue())
+
+        conteudo = arq.getvalue()
+        if ext_lower == ".jpg":
+            try:
+                with Image.open(io.BytesIO(conteudo)) as img:
+                    corrigida = ImageOps.exif_transpose(img).convert("RGB")
+                    corrigida.save(caminho, format="JPEG", quality=96, subsampling=0)
+            except Exception:
+                with open(caminho, "wb") as f:
+                    f.write(conteudo)
+        else:
+            with open(caminho, "wb") as f:
+                f.write(conteudo)
+
         caminhos.append(caminho)
     return caminhos
 
@@ -269,7 +288,7 @@ with aba1:
 
     fotos_up = st.file_uploader(
         "3. Selecione as Fotos Limpas e aguarde a Geração do Álbum Molduras 🚀",
-        type=["jpg", "jpeg", "png", "webp"],
+        type=["jpg", "jpeg", "jpe", "image/jpeg", "png", "webp"],
         accept_multiple_files=True,
         key="up_fotos_album",
     )
@@ -317,13 +336,13 @@ with aba2:
     )
     moldura_esp_up = st.file_uploader(
         "3. Adicione a Moldura do Evento:",
-        type=["png", "jpg", "jpeg", "webp"],
+        type=["png", "jpg", "jpeg", "jpe", "image/jpeg", "webp"],
         accept_multiple_files=False,
         key="up_mold_esp",
     )
     fotos_esp_up = st.file_uploader(
         "4. Selecione as Fotos Limpas e Gerar Álbum do Evento Especial 🚀",
-        type=["jpg", "jpeg", "png", "webp"],
+        type=["jpg", "jpeg", "jpe", "image/jpeg", "png", "webp"],
         accept_multiple_files=True,
         key="up_fotos_esp",
     )
