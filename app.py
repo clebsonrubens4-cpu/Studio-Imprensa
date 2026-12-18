@@ -250,7 +250,7 @@ st.markdown(
 col_titulo, col_logo = st.columns([4.5, 1], vertical_alignment="center")
 with col_titulo:
     st.markdown("### Studio Imprensa - GRUPO CALEBE UNIVERSAL")
-    st.caption("BUILD JPEG TEST")
+    st.caption("Ambiente Totalmente Gratuito")
 with col_logo:
     if os.path.exists(MASCOTES_PATH):
         st.image(MASCOTES_PATH, use_container_width=True)
